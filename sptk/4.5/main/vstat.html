@@ -381,10 +381,12 @@
     \ldots,
   \end{array}
 \]</div>
- where    <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  \ell_t(l) &amp;=&amp; \mu_t(l) - p(C, T-1) \sqrt{\frac{\sigma^2_t(l,l)}{T-1}}, \\
-     u_t(l) &amp;=&amp; \mu_t(l) + p(C, T-1) \sqrt{\frac{\sigma^2_t(l,l)}{T-1}},
-\end{eqnarray}\end{split}\]</div>
+ where      <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    \ell_t(l) &amp;= \mu_t(l) - p(C, T-1) \sqrt{\frac{\sigma^2_t(l,l)}{T-1}}, \\
+       u_t(l) &amp;= \mu_t(l) + p(C, T-1) \sqrt{\frac{\sigma^2_t(l,l)}{T-1}},
+  \end{aligned}
+\end{split}\]</div>
  and <span class="math notranslate nohighlight">\(p(C, T-1)\)</span> is the upper <span class="math notranslate nohighlight">\((100-C)/2\)</span>-th percentile of the t-distribution with degrees of freedom <span class="math notranslate nohighlight">\(T-1\)</span>.</p>
 <p>If <span class="math notranslate nohighlight">\(O=7\)</span>,         <div class="math notranslate nohighlight">
 \[  \begin{array}{cccc}
@@ -437,11 +439,13 @@ cat<span class="w"> </span>data?.d<span class="w"> </span><span class="p">|</spa
     x_t(0), &amp; x_t(1), &amp; \ldots, &amp; x_t(M).
   \end{array}
 \]</div>
- After running <code class="docutils literal notranslate"><span class="pre">Run</span></code> <span class="math notranslate nohighlight">\(T\)</span> times, the following statistics are obtained:     <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}       S_0 &amp;=&amp; T, \\
-    S_1(m) &amp;=&amp; \sum_{t=0}^{T-1} x_t(m), \\
-  S_2(m,n) &amp;=&amp; \sum_{t=0}^{T-1} x_t(m) x_t(n).
-\end{eqnarray}\end{split}\]</div>
+ After running <code class="docutils literal notranslate"><span class="pre">Run</span></code> <span class="math notranslate nohighlight">\(T\)</span> times, the following statistics are obtained:       <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+         S_0 &amp;= T, \\
+      S_1(m) &amp;= \sum_{t=0}^{T-1} x_t(m), \\
+    S_2(m,n) &amp;= \sum_{t=0}^{T-1} x_t(m) x_t(n).
+  \end{aligned}
+\end{split}\]</div>
  Then, the moments, e.g., mean and covariance, of the input data can be computed from the accumulated statistics <span class="math notranslate nohighlight">\(\{S_k\}_{k=0}^K\)</span>. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>

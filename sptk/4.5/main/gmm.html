@@ -381,18 +381,20 @@ gmm<span class="w"> </span>-k<span class="w"> </span><span class="m">8</span><sp
 \[  \sum_{k=0}^{K-1} w_k = 1.
 \]</div>
  The covariance matrix can be full, diagonal, block-diagonal, or block-wise diagonal.</p>
-<p>The <span class="math notranslate nohighlight">\(\boldsymbol{\lambda}\)</span> is iteratively updated by the following update formulae:            <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  \hat{w}_k &amp;=&amp;
-     \frac{1}{T} \sum_{t=0}^{T-1} \gamma_{k,t}, \\
-  \boldsymbol{\mu}_k &amp;=&amp;
-     \frac{\displaystyle\sum_{t=0}^{T-1} \gamma_{k,t} \boldsymbol{x}_t}
-          {\displaystyle\sum_{t=0}^{T-1} \gamma_{k,t}}, \\
-  \boldsymbol{\varSigma}_k &amp;=&amp;
-     \frac{\displaystyle\sum_{t=0}^{T-1} \gamma_{k,t}
-           \boldsymbol{x}_t \boldsymbol{x}_t^{\mathsf{T}}}
-          {\displaystyle\sum_{t=0}^{T-1} \gamma_{k,t}}
-     - \boldsymbol{\mu}_t \boldsymbol{\mu}_t^{\mathsf{T}},
-\end{eqnarray}\end{split}\]</div>
+<p>The <span class="math notranslate nohighlight">\(\boldsymbol{\lambda}\)</span> is iteratively updated by the following update formulae:              <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    \hat{w}_k &amp;=
+       \frac{1}{T} \sum_{t=0}^{T-1} \gamma_{k,t}, \\
+    \boldsymbol{\mu}_k &amp;=
+       \frac{\displaystyle\sum_{t=0}^{T-1} \gamma_{k,t} \boldsymbol{x}_t}
+            {\displaystyle\sum_{t=0}^{T-1} \gamma_{k,t}}, \\
+    \boldsymbol{\varSigma}_k &amp;=
+       \frac{\displaystyle\sum_{t=0}^{T-1} \gamma_{k,t}
+             \boldsymbol{x}_t \boldsymbol{x}_t^{\mathsf{T}}}
+            {\displaystyle\sum_{t=0}^{T-1} \gamma_{k,t}}
+       - \boldsymbol{\mu}_t \boldsymbol{\mu}_t^{\mathsf{T}},
+  \end{aligned}
+\end{split}\]</div>
  where       <div class="math notranslate nohighlight">
 \[  \gamma_{k,t} =
     \frac{w_k \mathcal{N}(
@@ -401,23 +403,25 @@ gmm<span class="w"> </span>-k<span class="w"> </span><span class="m">8</span><sp
       \boldsymbol{x}_t \,|\, \boldsymbol{\mu}_k, \boldsymbol{\varSigma}_k)}
 \]</div>
  is the posterior probability of being in the <span class="math notranslate nohighlight">\(k\)</span>-th component at time <span class="math notranslate nohighlight">\(t\)</span>.</p>
-<p>If the universal background model (UBM) <span class="math notranslate nohighlight">\(\boldsymbol{\lambda}'\)</span> is given, the <span class="math notranslate nohighlight">\(\boldsymbol{\lambda}\)</span> is estimated by the maximum a posteriori method. The joint prior density is the product of Dirichlet and normal-Wishart densities. The update formulae are obtained as                 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  \hat{w}_k &amp;=&amp;
-     \frac{\xi_k + \displaystyle\sum_{t=0}^{T-1} \gamma_{k,t}}
-          {\displaystyle\sum_{k=0}^{K-1} \xi_k + T}, \\
-  \boldsymbol{\mu}_k &amp;=&amp;
-     \frac{\xi_k \boldsymbol{\mu}'_k +
-           \displaystyle\sum_{t=0}^{T-1} \gamma_{k,t} \boldsymbol{x}_t}
-          {\xi_k + \displaystyle\sum_{t=0}^{T-1} \gamma_{k,t}}, \\
-  \boldsymbol{\varSigma}_k &amp;=&amp;
-     \frac{\xi_k \boldsymbol{\varSigma}'_k +
-           \xi_k (\boldsymbol{\mu}'_k - \boldsymbol{\mu}_k)
-                 (\boldsymbol{\mu}'_k - \boldsymbol{\mu}_k)^{\mathsf{T}} +
-           \displaystyle\sum_{t=0}^{T-1} \gamma_{k,t}
-                 (\boldsymbol{x}_t - \boldsymbol{\mu}_k)
-                 (\boldsymbol{x}_t - \boldsymbol{\mu}_k)^{\mathsf{T}}}
-          {\xi_k + \displaystyle\sum_{t=0}^{T-1} \gamma_{k,t}}.
-\end{eqnarray}\end{split}\]</div>
+<p>If the universal background model (UBM) <span class="math notranslate nohighlight">\(\boldsymbol{\lambda}'\)</span> is given, the <span class="math notranslate nohighlight">\(\boldsymbol{\lambda}\)</span> is estimated by the maximum a posteriori method. The joint prior density is the product of Dirichlet and normal-Wishart densities. The update formulae are obtained as                   <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    \hat{w}_k &amp;=
+       \frac{\xi_k + \displaystyle\sum_{t=0}^{T-1} \gamma_{k,t}}
+            {\displaystyle\sum_{k=0}^{K-1} \xi_k + T}, \\
+    \boldsymbol{\mu}_k &amp;=
+       \frac{\xi_k \boldsymbol{\mu}'_k +
+             \displaystyle\sum_{t=0}^{T-1} \gamma_{k,t} \boldsymbol{x}_t}
+            {\xi_k + \displaystyle\sum_{t=0}^{T-1} \gamma_{k,t}}, \\
+    \boldsymbol{\varSigma}_k &amp;=
+       \frac{\xi_k \boldsymbol{\varSigma}'_k +
+             \xi_k (\boldsymbol{\mu}'_k - \boldsymbol{\mu}_k)
+                   (\boldsymbol{\mu}'_k - \boldsymbol{\mu}_k)^{\mathsf{T}} +
+             \displaystyle\sum_{t=0}^{T-1} \gamma_{k,t}
+                   (\boldsymbol{x}_t - \boldsymbol{\mu}_k)
+                   (\boldsymbol{x}_t - \boldsymbol{\mu}_k)^{\mathsf{T}}}
+            {\xi_k + \displaystyle\sum_{t=0}^{T-1} \gamma_{k,t}}.
+  \end{aligned}
+\end{split}\]</div>
  where   <div class="math notranslate nohighlight">
 \[  \xi_k = \alpha w'_k.
 \]</div>

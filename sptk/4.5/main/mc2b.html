@@ -311,21 +311,23 @@
  The MLSA digital filter coefficients can be obtained by the linear transformation of the mel-cepstral coefficients:   <div class="math notranslate nohighlight">
 \[  \boldsymbol{b} = \boldsymbol{A}^{-1}\tilde{\boldsymbol{c}},
 \]</div>
- where               <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  \boldsymbol{A}^{-1} &amp;=&amp; \left[ \begin{array}{ccccc}
-    1      &amp; -\alpha &amp; (-\alpha)^2 &amp; \cdots &amp; (-\alpha)^M  \\
-    0      &amp; 1       &amp; -\alpha     &amp; \ddots &amp; \vdots       \\
-    0      &amp; 0       &amp; 1           &amp; \ddots &amp; (-\alpha)^2  \\
-    \vdots &amp; \vdots  &amp; \ddots      &amp; \ddots &amp; -\alpha      \\
-    0      &amp; 0       &amp; \cdots      &amp; 0      &amp; 1            \\
-  \end{array} \right], \\
-  \boldsymbol{b} &amp;=&amp; \left[ \begin{array}{cccc}
-     b(0) &amp; b(1) &amp; \cdots &amp; b(M)
-  \end{array} \right]^{\mathsf{T}}, \\
-  \tilde{\boldsymbol{c}} &amp;=&amp; \left[ \begin{array}{cccc}
-    \tilde{c}(0) &amp; \tilde{c}(1) &amp; \cdots &amp; \tilde{c}(M)
-  \end{array} \right]^{\mathsf{T}}.
-\end{eqnarray}\end{split}\]</div>
+ where                 <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    \boldsymbol{A}^{-1} &amp;= \left[ \begin{array}{ccccc}
+      1      &amp; -\alpha &amp; (-\alpha)^2 &amp; \cdots &amp; (-\alpha)^M  \\
+      0      &amp; 1       &amp; -\alpha     &amp; \ddots &amp; \vdots       \\
+      0      &amp; 0       &amp; 1           &amp; \ddots &amp; (-\alpha)^2  \\
+      \vdots &amp; \vdots  &amp; \ddots      &amp; \ddots &amp; -\alpha      \\
+      0      &amp; 0       &amp; \cdots      &amp; 0      &amp; 1            \\
+    \end{array} \right], \\
+    \boldsymbol{b} &amp;= \left[ \begin{array}{cccc}
+       b(0) &amp; b(1) &amp; \cdots &amp; b(M)
+    \end{array} \right]^{\mathsf{T}}, \\
+    \tilde{\boldsymbol{c}} &amp;= \left[ \begin{array}{cccc}
+      \tilde{c}(0) &amp; \tilde{c}(1) &amp; \cdots &amp; \tilde{c}(M)
+    \end{array} \right]^{\mathsf{T}}.
+  \end{aligned}
+\end{split}\]</div>
  The conversion is implemented with low computational complexity in a recursive manner as follows:      <div class="math notranslate nohighlight">
 \[\begin{split}  b(m) = \left\{ \begin{array}{ll}
     \tilde{c}(m), &amp; m = M \\

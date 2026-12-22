@@ -338,20 +338,24 @@
 <dt class="sig sig-object cpp" id="_CPPv4N4sptk17MlsaDigitalFilterE">
 <span id="_CPPv3N4sptk17MlsaDigitalFilterE"></span><span id="_CPPv2N4sptk17MlsaDigitalFilterE"></span><span id="sptk::MlsaDigitalFilter"></span><span class="target" id="classsptk_1_1MlsaDigitalFilter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MlsaDigitalFilter</span></span></span><a class="headerlink" href="#_CPPv4N4sptk17MlsaDigitalFilterE" title="Link to this definition"></a><br /></dt>
 <dd><p>Apply MLSA digital filter for speech synthesis to signals.</p>
-<p>The transfer function <span class="math notranslate nohighlight">\(H(z)\)</span> of an MLSA filter is    <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  H(z) &amp;=&amp; \exp \sum_{m=0}^M b(m) \varPhi_m(z) \\
-       &amp;\equiv&amp; K \cdot D(z)
-\end{eqnarray}\end{split}\]</div>
+<p>The transfer function <span class="math notranslate nohighlight">\(H(z)\)</span> of an MLSA filter is      <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    H(z) &amp;= \exp \sum_{m=0}^M b(m) \varPhi_m(z) \\
+         &amp;\equiv K \cdot D(z)
+  \end{aligned}
+\end{split}\]</div>
  where      <div class="math notranslate nohighlight">
 \[\begin{split}  \varPhi_m(z) = \left\{ \begin{array}{ll}
     1, &amp; m = 0 \\
     \dfrac{(1-\alpha^2)z^{-1}}{1-\alpha z^{-1}} \tilde{z}^{-(m-1)}, &amp; m \ge 1
   \end{array} \right.
 \end{split}\]</div>
- and    <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}     K &amp;=&amp; \exp \, b(0), \\
-  D(z) &amp;=&amp; \exp \sum_{m=1}^M b(m) \varPhi_m(z).
-\end{eqnarray}\end{split}\]</div>
+ and      <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+       K &amp;= \exp \, b(0), \\
+    D(z) &amp;= \exp \sum_{m=1}^M b(m) \varPhi_m(z).
+  \end{aligned}
+\end{split}\]</div>
  The filter <span class="math notranslate nohighlight">\(D(z)\)</span> can be implemented by approximating exponential function as an <span class="math notranslate nohighlight">\(L\)</span>-th order rational function <span class="math notranslate nohighlight">\(R_L(\cdot)\)</span> using the modified Pade approximation:   <div class="math notranslate nohighlight">
 \[  D(z) = \exp F(z) \simeq R_L(F(z)).
 \]</div>
@@ -360,10 +364,12 @@
 <p>To improve the accuracy of the approximation, the basic filter is decomposed as   <div class="math notranslate nohighlight">
 \[  F(z) = F_1(z) + F_2(z)
 \]</div>
- where    <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  F_1(z) &amp;=&amp; b(1) \varPhi_1(z), \\
-  F_2(z) &amp;=&amp; \exp \sum_{m=2}^M b(m) \varPhi_m(z).
-\end{eqnarray}\end{split}\]</div>
+ where      <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    F_1(z) &amp;= b(1) \varPhi_1(z), \\
+    F_2(z) &amp;= \exp \sum_{m=2}^M b(m) \varPhi_m(z).
+  \end{aligned}
+\end{split}\]</div>
 </p>
 <p>Given the <span class="math notranslate nohighlight">\(M\)</span>-th order MLSA filter coefficients,     <div class="math notranslate nohighlight">
 \[  \begin{array}{cccc}
@@ -486,26 +492,33 @@
 <dt class="sig sig-object cpp" id="_CPPv4N4sptk18MglsaDigitalFilterE">
 <span id="_CPPv3N4sptk18MglsaDigitalFilterE"></span><span id="_CPPv2N4sptk18MglsaDigitalFilterE"></span><span id="sptk::MglsaDigitalFilter"></span><span class="target" id="classsptk_1_1MglsaDigitalFilter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MglsaDigitalFilter</span></span></span><a class="headerlink" href="#_CPPv4N4sptk18MglsaDigitalFilterE" title="Link to this definition"></a><br /></dt>
 <dd><p>Apply MGLSA digital filter for speech synthesis to signals.</p>
-<p>The transfer function <span class="math notranslate nohighlight">\(H(z)\)</span> of an MLSA filter is     <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  H(z) &amp;=&amp; s_\gamma^{-1}
-           \left( \sum_{m=0}^M b'_\gamma(m) \varPhi_m(z) \right) \\
-       &amp;\equiv&amp; K \cdot D(z)
-\end{eqnarray}\end{split}\]</div>
+<p>The transfer function <span class="math notranslate nohighlight">\(H(z)\)</span> of an MLSA filter is       <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    H(z) &amp;= s_\gamma^{-1}
+             \left( \sum_{m=0}^M b'_\gamma(m) \varPhi_m(z) \right) \\
+         &amp;\equiv K \cdot D(z)
+  \end{aligned}
+\end{split}\]</div>
  where      <div class="math notranslate nohighlight">
 \[\begin{split}  \varPhi_m(z) = \left\{ \begin{array}{ll}
     1, &amp; m = 0 \\
     \dfrac{(1-\alpha^2)z^{-1}}{1-\alpha z^{-1}} \tilde{z}^{-(m-1)}, &amp; m \ge 1
   \end{array} \right.
 \end{split}\]</div>
- and    <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}     K &amp;=&amp; s_\gamma^{-1} \left( b'_\gamma(0) \right), \\
-  D(z) &amp;=&amp; s_\gamma^{-1} \left(\sum_{m=1}^M b'_\gamma(m) \varPhi_m(z)\right).
-\end{eqnarray}\end{split}\]</div>
- The filter <span class="math notranslate nohighlight">\(D(z)\)</span> is implemented by cascading filter <span class="math notranslate nohighlight">\(1/B(z)\)</span>:     <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  D(z) &amp;=&amp; \left( \frac{1}{B(z)} \right)^C \\
-       &amp;=&amp; \left( \frac{1}
-           {1 + \gamma \sum_{m=1}^M b'_\gamma(m) \varPhi_m(z)} \right)^C .
-\end{eqnarray}\end{split}\]</div>
+ and       <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+       K &amp;= s_\gamma^{-1} \left( b'_\gamma(0) \right), \\
+    D(z) &amp;= s_\gamma^{-1}
+             \left( \sum_{m=1}^M b'_\gamma(m) \varPhi_m(z) \right).
+  \end{aligned}
+\end{split}\]</div>
+ The filter <span class="math notranslate nohighlight">\(D(z)\)</span> is implemented by cascading filter <span class="math notranslate nohighlight">\(1/B(z)\)</span>:       <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    D(z) &amp;= \left( \frac{1}{B(z)} \right)^C \\
+         &amp;= \left( \frac{1}
+             {1 + \gamma \sum_{m=1}^M b'_\gamma(m) \varPhi_m(z)} \right)^C .
+  \end{aligned}
+\end{split}\]</div>
 </p>
 <p><img alt="../_images/mglsadf_2.png" src="../_images/mglsadf_2.png" /></p>
 <p>The filter coeffcients <span class="math notranslate nohighlight">\(b'_\gamma(m)\)</span> are obtained by applying gain normalization to the MLSA filter coefficients:     <div class="math notranslate nohighlight">

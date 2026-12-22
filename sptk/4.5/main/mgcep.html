@@ -541,17 +541,19 @@
   \end{array}
 \]</div>
 </p>
-<p>In the mel-generalized cepstral analysis, the spectrum of speech signal is modeled by <span class="math notranslate nohighlight">\(M\)</span>-th order mel-generalized cepstral coefficients as follows:           <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  H(z) &amp;=&amp; s^{-1}_\gamma \left(
-    \sum_{m=0}^M \tilde{c}_\gamma(m) \tilde{z}^{-m}
-  \right) \\
-  &amp;=&amp; \left\{ \begin{array}{ll}
-    \left( 1 + \gamma \displaystyle\sum_{m=0}^M \tilde{c}_\gamma(m)
-      \tilde{z}^{-m} \right)^{1/\gamma}, &amp; -1 \le \gamma &lt; 0 \\
-    \exp \displaystyle\sum_{m=0}^M \tilde{c}_\gamma(m)
-      \tilde{z}^{-m}, &amp; \gamma = 0
-  \end{array} \right.
-\end{eqnarray}\end{split}\]</div>
+<p>In the mel-generalized cepstral analysis, the spectrum of speech signal is modeled by <span class="math notranslate nohighlight">\(M\)</span>-th order mel-generalized cepstral coefficients as follows:             <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    H(z) &amp;= s^{-1}_\gamma \left(
+      \sum_{m=0}^M \tilde{c}_\gamma(m) \tilde{z}^{-m}
+    \right) \\
+    &amp;= \left\{ \begin{array}{ll}
+      \left( 1 + \gamma \displaystyle\sum_{m=0}^M \tilde{c}_\gamma(m)
+        \tilde{z}^{-m} \right)^{1/\gamma}, &amp; -1 \le \gamma &lt; 0 \\
+      \exp \displaystyle\sum_{m=0}^M \tilde{c}_\gamma(m)
+        \tilde{z}^{-m}, &amp; \gamma = 0
+    \end{array} \right.
+  \end{aligned}
+\end{split}\]</div>
  where   <div class="math notranslate nohighlight">
 \[  \tilde{z}^{-1} = \frac{z^{-1} - \alpha}{1 - \alpha z^{-1}}.
 \]</div>

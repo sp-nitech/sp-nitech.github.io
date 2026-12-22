@@ -310,11 +310,13 @@ zerodf<span class="w"> </span>-m<span class="w"> </span><span class="m">20</span
 <p>The transfer function of an all-pole digital filter is   <div class="math notranslate nohighlight">
 \[  H(z) = \frac{K}{1 + \displaystyle\sum_{m=1}^M a(m) z^{-m}}.
 \]</div>
- The inverse filter can be written as     <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  \frac{1}{H(z)} &amp;=&amp; \frac{1 + \displaystyle\sum_{m=1}^M a(m) z^{-m}}{K} \\
-                 &amp;=&amp; \frac{1}{K} + \sum_{m=1}^M \frac{a(m)}{K} z^{-m} \\
-                 &amp;=&amp; \sum_{m=0}^M b(m) z^{-m}.
-\end{eqnarray}\end{split}\]</div>
+ The inverse filter can be written as       <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    \frac{1}{H(z)} &amp;= \frac{1 + \displaystyle\sum_{m=1}^M a(m) z^{-m}}{K} \\
+                   &amp;= \frac{1}{K} + \sum_{m=1}^M \frac{a(m)}{K} z^{-m} \\
+                   &amp;= \sum_{m=0}^M b(m) z^{-m}.
+  \end{aligned}
+\end{split}\]</div>
  The conversion is symmetric. </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>

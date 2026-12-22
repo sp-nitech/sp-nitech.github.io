@@ -311,21 +311,23 @@
  The mel-cepstral coefficients can be obtained by the linear transformation of the MLSA digital filter coefficients:   <div class="math notranslate nohighlight">
 \[  \tilde{\boldsymbol{c}} = \boldsymbol{A}\boldsymbol{b},
 \]</div>
- where               <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  \boldsymbol{A} &amp;=&amp; \left[ \begin{array}{ccccc}
-    1      &amp; \alpha &amp; 0      &amp; \cdots &amp; 0      \\
-    0      &amp; 1      &amp; \alpha &amp; \ddots &amp; \vdots \\
-    0      &amp; 0      &amp; 1      &amp; \ddots &amp; 0      \\
-    \vdots &amp; \vdots &amp; \ddots &amp; \ddots &amp; \alpha \\
-    0      &amp; 0      &amp; \cdots &amp; 0      &amp; 1      \\
-  \end{array} \right], \\
-  \tilde{\boldsymbol{c}} &amp;=&amp; \left[ \begin{array}{cccc}
-    \tilde{c}(0) &amp; \tilde{c}(1) &amp; \cdots &amp; \tilde{c}(M)
-  \end{array} \right]^{\mathsf{T}}, \\
-  \boldsymbol{b} &amp;=&amp; \left[ \begin{array}{cccc}
-     b(0) &amp; b(1) &amp; \cdots &amp; b(M)
-  \end{array} \right]^{\mathsf{T}}.
-\end{eqnarray}\end{split}\]</div>
+ where                 <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    \boldsymbol{A} &amp;= \left[ \begin{array}{ccccc}
+      1      &amp; \alpha &amp; 0      &amp; \cdots &amp; 0      \\
+      0      &amp; 1      &amp; \alpha &amp; \ddots &amp; \vdots \\
+      0      &amp; 0      &amp; 1      &amp; \ddots &amp; 0      \\
+      \vdots &amp; \vdots &amp; \ddots &amp; \ddots &amp; \alpha \\
+      0      &amp; 0      &amp; \cdots &amp; 0      &amp; 1      \\
+    \end{array} \right], \\
+    \tilde{\boldsymbol{c}} &amp;= \left[ \begin{array}{cccc}
+      \tilde{c}(0) &amp; \tilde{c}(1) &amp; \cdots &amp; \tilde{c}(M)
+    \end{array} \right]^{\mathsf{T}}, \\
+    \boldsymbol{b} &amp;= \left[ \begin{array}{cccc}
+       b(0) &amp; b(1) &amp; \cdots &amp; b(M)
+    \end{array} \right]^{\mathsf{T}}.
+  \end{aligned}
+\end{split}\]</div>
  The transformation is implemented with low computational complexity as follows:      <div class="math notranslate nohighlight">
 \[\begin{split}  \tilde{c}(m) = \left\{ \begin{array}{ll}
     b(m), &amp; m = M \\

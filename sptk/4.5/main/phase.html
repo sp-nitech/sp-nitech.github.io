@@ -328,22 +328,28 @@
   \end{array}
 \]</div>
  where <span class="math notranslate nohighlight">\(L\)</span> is the FFT length.</p>
-<p>The general form of transfer function is given by    <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  H(z) &amp;=&amp; \frac{\sum_{m=0}^M b(m) z^{-m}}{\sum_{n=0}^N a(n) z^{-n}} \\
-       &amp;=&amp; \frac{B(z)}{A(z)}.
-\end{eqnarray}\end{split}\]</div>
- where <span class="math notranslate nohighlight">\(a(0)=1\)</span>. It can be rewritten as       <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  H(z) &amp;=&amp; \frac{B_R(z) + i B_I(z)}{A_R(z) + i A_I(z)} \\
-       &amp;=&amp; \frac{B_R(z) + i B_I(z)}{A_R(z) + i A_I(z)} \cdot
-           \frac{A_R(z) - i A_I(z)}{A_R(z) - i A_I(z)} \\
-       &amp;=&amp; \frac{B_R(z) A_R(z) + B_I(z) A_I(z)}{A_R^2(z) + A_I^2(z)} +i
-           \frac{B_I(z) A_R(z) - B_R(z) A_I(z)}{A_R^2(z) + A_I^2(z)}.
-\end{eqnarray}\end{split}\]</div>
- where the subscripts <span class="math notranslate nohighlight">\(R\)</span> and <span class="math notranslate nohighlight">\(I\)</span> denote the real and imaginary parts. Thus     <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  \angle H(z) &amp;=&amp; \tan^{-1} \left(\frac{H_I(z)}{H_R(z)}\right) \\
-              &amp;=&amp; \tan^{-1} \left( \frac{B_I(z) A_R(z) - B_R(z) A_I(z)}
-                            {B_R(z) A_R(z) + B_I(z) A_I(z)} \right).
-\end{eqnarray}\end{split}\]</div>
+<p>The general form of transfer function is given by      <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    H(z) &amp;= \frac{\sum_{m=0}^M b(m) z^{-m}}{\sum_{n=0}^N a(n) z^{-n}} \\
+         &amp;= \frac{B(z)}{A(z)}.
+  \end{aligned}
+\end{split}\]</div>
+ where <span class="math notranslate nohighlight">\(a(0)=1\)</span>. It can be rewritten as         <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    H(z) &amp;= \frac{B_R(z) + i B_I(z)}{A_R(z) + i A_I(z)} \\
+         &amp;= \frac{B_R(z) + i B_I(z)}{A_R(z) + i A_I(z)} \cdot
+             \frac{A_R(z) - i A_I(z)}{A_R(z) - i A_I(z)} \\
+         &amp;= \frac{B_R(z) A_R(z) + B_I(z) A_I(z)}{A_R^2(z) + A_I^2(z)} +i
+             \frac{B_I(z) A_R(z) - B_R(z) A_I(z)}{A_R^2(z) + A_I^2(z)}.
+  \end{aligned}
+\end{split}\]</div>
+ where the subscripts <span class="math notranslate nohighlight">\(R\)</span> and <span class="math notranslate nohighlight">\(I\)</span> denote the real and imaginary parts. Thus       <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    \angle H(z) &amp;= \tan^{-1} \left(\frac{H_I(z)}{H_R(z)}\right) \\
+                &amp;= \tan^{-1} \left( \frac{B_I(z) A_R(z) - B_R(z) A_I(z)}
+                              {B_R(z) A_R(z) + B_I(z) A_I(z)} \right).
+  \end{aligned}
+\end{split}\]</div>
 </p>
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>

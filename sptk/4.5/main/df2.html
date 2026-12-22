@@ -299,20 +299,26 @@
 <dt class="sig sig-object cpp" id="_CPPv4N4sptk24SecondOrderDigitalFilterE">
 <span id="_CPPv3N4sptk24SecondOrderDigitalFilterE"></span><span id="_CPPv2N4sptk24SecondOrderDigitalFilterE"></span><span id="sptk::SecondOrderDigitalFilter"></span><span class="target" id="classsptk_1_1SecondOrderDigitalFilter"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SecondOrderDigitalFilter</span></span></span><a class="headerlink" href="#_CPPv4N4sptk24SecondOrderDigitalFilterE" title="Link to this definition"></a><br /></dt>
 <dd><p>Apply second-order digital filter.</p>
-<p>The second-order digital fiter is represented as      <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  H(z) &amp;=&amp; \frac{(1-r_2 e^{j\theta_2}z^{-1})(1-r_2 e^{-j\theta_2}z^{-1})}
-                {(1-r_1 e^{j\theta_1}z^{-1})(1-r_1 e^{-j\theta_1}z^{-1})} \\
-       &amp;=&amp; \frac{1 - 2r_2\cos\theta_2 z^{-1} + r_2^2 z^{-2}}
-                {1 - 2r_1\cos\theta_1 z^{-1} + r_1^2 z^{-2}}.
-\end{eqnarray}\end{split}\]</div>
- The relation between radius <span class="math notranslate nohighlight">\(r_{(\cdot)}\)</span> and the 3-dB bandwidth <span class="math notranslate nohighlight">\(B_{(\cdot)}\)</span> is given by    <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  r_1 &amp;=&amp; e^{-\pi B_1 / F_s}, \\
-  r_2 &amp;=&amp; e^{-\pi B_2 / F_s},
-\end{eqnarray}\end{split}\]</div>
- where <span class="math notranslate nohighlight">\(F_s\)</span> is the sampling rate. The angle <span class="math notranslate nohighlight">\(\theta_{(\cdot)}\)</span> is    <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  \theta_1 &amp;=&amp; 2\pi F_1 / F_s, \\
-  \theta_2 &amp;=&amp; 2\pi F_2 / F_s.
-\end{eqnarray}\end{split}\]</div>
+<p>The second-order digital fiter is represented as        <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    H(z) &amp;= \frac{(1-r_2 e^{j\theta_2}z^{-1})(1-r_2 e^{-j\theta_2}z^{-1})}
+                 {(1-r_1 e^{j\theta_1}z^{-1})(1-r_1 e^{-j\theta_1}z^{-1})} \\
+         &amp;= \frac{1 - 2r_2\cos\theta_2 z^{-1} + r_2^2 z^{-2}}
+                  {1 - 2r_1\cos\theta_1 z^{-1} + r_1^2 z^{-2}}.
+  \end{aligned}
+\end{split}\]</div>
+ The relation between radius <span class="math notranslate nohighlight">\(r_{(\cdot)}\)</span> and the 3-dB bandwidth <span class="math notranslate nohighlight">\(B_{(\cdot)}\)</span> is given by      <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    r_1 &amp;= e^{-\pi B_1 / F_s}, \\
+    r_2 &amp;= e^{-\pi B_2 / F_s},
+  \end{aligned}
+\end{split}\]</div>
+ where <span class="math notranslate nohighlight">\(F_s\)</span> is the sampling rate. The angle <span class="math notranslate nohighlight">\(\theta_{(\cdot)}\)</span> is      <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    \theta_1 &amp;= 2\pi F_1 / F_s, \\
+    \theta_2 &amp;= 2\pi F_2 / F_s.
+  \end{aligned}
+\end{split}\]</div>
 </p>
 <p>[1] J. O. Smith, “Relating Pole Radius to Bandwidth,” in Introduction to digital filters with audio applications, <a class="reference external" href="https://ccrma.stanford.edu/~jos/fp/Relating_Pole_Radius_Bandwidth.html">https://ccrma.stanford.edu/~jos/fp/Relating_Pole_Radius_Bandwidth.html</a></p>
 <div class="breathe-sectiondef docutils container">

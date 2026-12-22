@@ -1226,25 +1226,27 @@
 <dd><p>Solve the following Toeplitz-plus-Hankel system:   <div class="math notranslate nohighlight">
 \[  (\boldsymbol{T} + \boldsymbol{H}) \boldsymbol{x} = \boldsymbol{b},
 \]</div>
- where                   <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  \boldsymbol{T} &amp;=&amp; \left[ \begin{array}{ccccc}
-    t(0)   &amp; t(-1)   &amp; t(-2)  &amp; \cdots &amp; t(-M)   \\
-    t(1)   &amp; t(0)    &amp; t(-1)  &amp; \cdots &amp; t(-M+1) \\
-    t(2)   &amp; t(1)    &amp; t(0)   &amp; \ddots &amp; \vdots  \\
-    \vdots &amp; \vdots  &amp; \ddots &amp; \ddots &amp; t(-1)   \\
-    t(M)   &amp; t(M-1)  &amp; \cdots &amp; t(1)   &amp; t(0)
-  \end{array} \right], \\
-  \boldsymbol{H} &amp;=&amp; \left[ \begin{array}{ccccc}
-    h(0)   &amp; h(1)    &amp; h(2)   &amp; \cdots &amp; h(M)    \\
-    h(1)   &amp; h(2)    &amp; h(3)   &amp; \cdots &amp; h(M+1)  \\
-    h(2)   &amp; t(3)    &amp; h(4)   &amp; \ddots &amp; \vdots  \\
-    \vdots &amp; \vdots  &amp; \ddots &amp; \ddots &amp; h(2M-1) \\
-    h(M)   &amp; h(M+1)  &amp; \cdots &amp; h(2M-1)&amp; h(2M)
-  \end{array} \right], \\
-  \boldsymbol{b} &amp;=&amp; \left[ \begin{array}{cccc}
-    b(0)   &amp; b(1)    &amp; \cdots &amp; b(M)
-  \end{array} \right]^\mathsf{T}. \\
-\end{eqnarray}\end{split}\]</div>
+ where                     <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    \boldsymbol{T} &amp;= \left[ \begin{array}{ccccc}
+      t(0)   &amp; t(-1)   &amp; t(-2)  &amp; \cdots &amp; t(-M)   \\
+      t(1)   &amp; t(0)    &amp; t(-1)  &amp; \cdots &amp; t(-M+1) \\
+      t(2)   &amp; t(1)    &amp; t(0)   &amp; \ddots &amp; \vdots  \\
+      \vdots &amp; \vdots  &amp; \ddots &amp; \ddots &amp; t(-1)   \\
+      t(M)   &amp; t(M-1)  &amp; \cdots &amp; t(1)   &amp; t(0)
+    \end{array} \right], \\
+    \boldsymbol{H} &amp;= \left[ \begin{array}{ccccc}
+      h(0)   &amp; h(1)    &amp; h(2)   &amp; \cdots &amp; h(M)    \\
+      h(1)   &amp; h(2)    &amp; h(3)   &amp; \cdots &amp; h(M+1)  \\
+      h(2)   &amp; t(3)    &amp; h(4)   &amp; \ddots &amp; \vdots  \\
+      \vdots &amp; \vdots  &amp; \ddots &amp; \ddots &amp; h(2M-1) \\
+      h(M)   &amp; h(M+1)  &amp; \cdots &amp; h(2M-1)&amp; h(2M)
+    \end{array} \right], \\
+    \boldsymbol{b} &amp;= \left[ \begin{array}{cccc}
+      b(0)   &amp; b(1)    &amp; \cdots &amp; b(M)
+    \end{array} \right]^\mathsf{T}. \\
+  \end{aligned}
+\end{split}\]</div>
 </p>
 <p>The inputs are <span class="math notranslate nohighlight">\((2M+1)\)</span> Toeplitz coefficient vector:     <div class="math notranslate nohighlight">
 \[  \begin{array}{cccc}

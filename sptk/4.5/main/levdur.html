@@ -329,14 +329,16 @@
     r(M)
   \end{array} \right].
 \end{split}\]</div>
- The Durbin iterative and efficient algorithm is used to solve the above system by taking the addvantage of the Toeplitz characteristic of the autocorrelation matrix:        <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  k(i) &amp;=&amp; \frac{-r(i)-\displaystyle\sum_{j=1}^i a^{(i-1)}(j)r(i-j)}
-                {E^{(i-1)}}, \\
-  a^{(i)}(j) &amp;=&amp; a^{(i-1)}(j) + k(i) a^{(i-1)}(i-j), \quad (1 \le j &lt; i) \\
-  a^{(i)}(i) &amp;=&amp; k(i), \\
-  E^{(i)} &amp;=&amp; (1-k^2(i)) E^{(i-1)}, \\
-  &amp;&amp; \qquad \qquad \qquad \qquad i = 1,2,\ldots,M
-\end{eqnarray}\end{split}\]</div>
+ The Durbin iterative and efficient algorithm is used to solve the above system by taking the addvantage of the Toeplitz characteristic of the autocorrelation matrix:          <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    k(i) &amp;= \frac{-r(i)-\displaystyle\sum_{j=1}^i a^{(i-1)}(j)r(i-j)}
+                  {E^{(i-1)}}, \\
+    a^{(i)}(j) &amp;= a^{(i-1)}(j) + k(i) a^{(i-1)}(i-j), \quad (1 \le j &lt; i) \\
+    a^{(i)}(i) &amp;= k(i), \\
+    E^{(i)} &amp;= (1-k^2(i)) E^{(i-1)}, \\
+    &amp; \qquad \qquad \qquad \qquad i = 1,2,\ldots,M
+  \end{aligned}
+\end{split}\]</div>
  where the initial condition is <span class="math notranslate nohighlight">\(E^{(0)} = r(0)\)</span> and <span class="math notranslate nohighlight">\(a^{(0)}(1) = 0\)</span>. The gain <span class="math notranslate nohighlight">\(K\)</span> is calculated as   <div class="math notranslate nohighlight">
 \[  K = \sqrt{E^{(M)}}.
 \]</div>

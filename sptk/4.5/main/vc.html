@@ -348,15 +348,17 @@
   \end{array}
 \]</div>
 </p>
-<p>The optimal target vectors can be drived in a maximum likelihood sense:         <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  \hat{\boldsymbol{y}} &amp;=&amp; \mathop{\mathrm{argmax}}_{\boldsymbol{y}} \,
-    p(\boldsymbol{Y} \,|\, \boldsymbol{X}, \boldsymbol{\lambda}) \\
-  &amp;=&amp; \mathop{\mathrm{argmax}}_{\boldsymbol{y}}
-    \sum_{\boldsymbol{m}}
-    p(\boldsymbol{m} \,|\, \boldsymbol{X}, \boldsymbol{\lambda}) \,
-    p(\boldsymbol{Y} \,|\, \boldsymbol{X}, \boldsymbol{m},
-                           \boldsymbol{\lambda}),
-\end{eqnarray}\end{split}\]</div>
+<p>The optimal target vectors can be drived in a maximum likelihood sense:           <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    \hat{\boldsymbol{y}} &amp;= \mathop{\mathrm{argmax}}_{\boldsymbol{y}} \,
+      p(\boldsymbol{Y} \,|\, \boldsymbol{X}, \boldsymbol{\lambda}) \\
+    &amp;= \mathop{\mathrm{argmax}}_{\boldsymbol{y}}
+      \sum_{\boldsymbol{m}}
+      p(\boldsymbol{m} \,|\, \boldsymbol{X}, \boldsymbol{\lambda}) \,
+      p(\boldsymbol{Y} \,|\, \boldsymbol{X}, \boldsymbol{m},
+                             \boldsymbol{\lambda}),
+  \end{aligned}
+\end{split}\]</div>
  where <span class="math notranslate nohighlight">\(\boldsymbol{\lambda}\)</span> is the GMM that models the joint vectors. The mean vector and the covariance matrix of the <span class="math notranslate nohighlight">\(m\)</span>-th mixture component are written as      <div class="math notranslate nohighlight">
 \[\begin{split}  \boldsymbol{\mu}_m = \left[ \begin{array}{c}
     \boldsymbol{\mu}_m^{(X)} \\
@@ -369,17 +371,19 @@
     \boldsymbol{\varSigma}_m^{(YX)} &amp; \boldsymbol{\varSigma}_m^{(YY)}
   \end{array} \right].
 \end{split}\]</div>
- To easily compute the ML estimate, the maximum a posteriori approximation is applied:           <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  \hat{\boldsymbol{y}} &amp;=&amp; \mathop{\mathrm{argmax}}_{\boldsymbol{y}} \,
-    p(\hat{\boldsymbol{m}} \,|\, \boldsymbol{X}, \boldsymbol{\lambda}) \,
-    p(\boldsymbol{Y} \,|\, \boldsymbol{X}, \hat{\boldsymbol{m}},
-                           \boldsymbol{\lambda}) \\
-  &amp;=&amp; \mathop{\mathrm{argmax}}_{\boldsymbol{y}}
-    \prod_{t=0}^{T-1}
-    p(\hat{m}_t \,|\, \boldsymbol{X}_t, \boldsymbol{\lambda}) \,
-    p(\boldsymbol{Y}_t \,|\, \boldsymbol{X}_t, \hat{m}_t,
-                             \boldsymbol{\lambda}),
-\end{eqnarray}\end{split}\]</div>
+ To easily compute the ML estimate, the maximum a posteriori approximation is applied:             <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    \hat{\boldsymbol{y}} &amp;= \mathop{\mathrm{argmax}}_{\boldsymbol{y}} \,
+      p(\hat{\boldsymbol{m}} \,|\, \boldsymbol{X}, \boldsymbol{\lambda}) \,
+      p(\boldsymbol{Y} \,|\, \boldsymbol{X}, \hat{\boldsymbol{m}},
+                             \boldsymbol{\lambda}) \\
+    &amp;= \mathop{\mathrm{argmax}}_{\boldsymbol{y}}
+      \prod_{t=0}^{T-1}
+      p(\hat{m}_t \,|\, \boldsymbol{X}_t, \boldsymbol{\lambda}) \,
+      p(\boldsymbol{Y}_t \,|\, \boldsymbol{X}_t, \hat{m}_t,
+                               \boldsymbol{\lambda}),
+  \end{aligned}
+\end{split}\]</div>
  where       <div class="math notranslate nohighlight">
 \[  p(\hat{m}_t \,|\, \boldsymbol{X}_t, \boldsymbol{\lambda}) = \max_m \,
     \frac{w_m \mathcal{N} \left( \boldsymbol{X}_t \,\big|\,
@@ -387,18 +391,21 @@
     {\sum_{n=1}^M w_n \mathcal{N} \left( \boldsymbol{X}_t \,\big|\,
       \boldsymbol{\mu}_n^{(X)}, \boldsymbol{\varSigma}_n^{(XX)} \right)},
 \]</div>
- and            <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray} p(\boldsymbol{Y}_t \,|\, \boldsymbol{X}_t, m, \boldsymbol{\lambda}) &amp;=&amp;
-   \mathcal{N} \left( \boldsymbol{Y}_t \,\big|\, \boldsymbol{E}_{m,t}^{(Y)},
-               \boldsymbol{D}_{m,t}^{(Y)} \right), \\
- \boldsymbol{E}_{m,t}^{(Y)} &amp;=&amp;
-   \boldsymbol{\mu}_m^{(Y)} + \boldsymbol{\varSigma}_m^{(YX)}
-   \boldsymbol{\varSigma}_m^{(XX)^{-1}}
-   \left( \boldsymbol{X}_t - \boldsymbol{\mu}_m^{(X)} \right), \\
- \boldsymbol{D}_{m,t}^{(Y)} &amp;=&amp;
-   \boldsymbol{\varSigma}_m^{(YY)} - \boldsymbol{\varSigma}_m^{(YX)}
-   \boldsymbol{\varSigma}_m^{(XX)^{-1}} \boldsymbol{\varSigma}_m^{(XY)}.
-\end{eqnarray}\end{split}\]</div>
+ and               <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+   p(\boldsymbol{Y}_t \,|\, \boldsymbol{X}_t, m, \boldsymbol{\lambda}) &amp;=
+     \mathcal{N} \left( \boldsymbol{Y}_t \,\big|\,
+                 \boldsymbol{E}_{m,t}^{(Y)},
+                 \boldsymbol{D}_{m,t}^{(Y)} \right), \\
+   \boldsymbol{E}_{m,t}^{(Y)} &amp;=
+     \boldsymbol{\mu}_m^{(Y)} + \boldsymbol{\varSigma}_m^{(YX)}
+     \boldsymbol{\varSigma}_m^{(XX)^{-1}}
+     \left( \boldsymbol{X}_t - \boldsymbol{\mu}_m^{(X)} \right), \\
+   \boldsymbol{D}_{m,t}^{(Y)} &amp;=
+     \boldsymbol{\varSigma}_m^{(YY)} - \boldsymbol{\varSigma}_m^{(YX)}
+     \boldsymbol{\varSigma}_m^{(XX)^{-1}} \boldsymbol{\varSigma}_m^{(XY)}.
+  \end{aligned}
+\end{split}\]</div>
  The converted static vector sequence <span class="math notranslate nohighlight">\(\hat{\boldsymbol{y}}\)</span> under the constraint between static and dynamic components is obtained by the maximum likelihood parameter generation algorithm.</p>
 <p>[1] T. Toda, A. W. Black, and K. Tokuda, “Voice conversion based on maximum-likelihood estimation of spectral parameter trajectory,” IEEE Transactions on Audio, Speech, and Language Processing, vol. 15, no. 8, pp. 2222-2235, 2007. </p>
 <div class="breathe-sectiondef docutils container">

@@ -318,11 +318,13 @@
     K, &amp; k(1), &amp; \ldots, &amp; k(M),
   \end{array}
 \]</div>
- where <span class="math notranslate nohighlight">\(K\)</span> is the gain. The conversion is given by the following recursion formula:     <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}  k(i) &amp;=&amp; a^{(i)}(i), \\
-  a^{(i-1)}(m) &amp;=&amp; \frac{a^{(i)}(m) + a^{(i)}(i) a^{(i)}(i-m)}{1-k^2(i)}, \\
-  &amp;&amp; i = M,\ldots,1
-\end{eqnarray}\end{split}\]</div>
+ where <span class="math notranslate nohighlight">\(K\)</span> is the gain. The conversion is given by the following recursion formula:       <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+    k(i) &amp;= a^{(i)}(i), \\
+    a^{(i-1)}(m) &amp;= \frac{a^{(i)}(m) + a^{(i)}(i) a^{(i)}(i-m)}{1-k^2(i)}, \\
+    &amp; i = M,\ldots,1
+  \end{aligned}
+\end{split}\]</div>
  with the initial condition <span class="math notranslate nohighlight">\(a^{(M)}(i)=a(i)\)</span> for <span class="math notranslate nohighlight">\(i = 1,\ldots,M\)</span>.</p>
 <p>The input can be the <span class="math notranslate nohighlight">\(M\)</span>-th order normalized generalized cepstral coefficients:     <div class="math notranslate nohighlight">
 \[  \begin{array}{cccc}

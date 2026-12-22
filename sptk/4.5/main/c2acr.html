@@ -312,12 +312,14 @@
  The definition of the cepstrum can be represented as   <div class="math notranslate nohighlight">
 \[  c(m) = \mathcal{F}^{-1} \{ \log |\mathcal{F} \{x(m)\}| \},
 \]</div>
- where <span class="math notranslate nohighlight">\(x(m)\)</span> is a signal, <span class="math notranslate nohighlight">\(\mathcal{F}^{-1}\)</span> and <span class="math notranslate nohighlight">\(\mathcal{F}\)</span> denote the DFT and the inverse DFT, respectively. From the definition, the relation between the cepstrum and the autocorrelation can be derived as follows:      <div class="math notranslate nohighlight">
-\[\begin{split}\begin{eqnarray}   c(m) &amp;=&amp; \mathcal{F}^{-1} \left\{
-            \frac{1}{2} \log|X(\omega)|^2 \right\} \\
-        &amp;=&amp; \mathcal{F}^{-1} \left\{
-            \frac{1}{2} \log \mathcal{F} \{r(m)\} \right\},
-\end{eqnarray}\end{split}\]</div>
+ where <span class="math notranslate nohighlight">\(x(m)\)</span> is a signal, <span class="math notranslate nohighlight">\(\mathcal{F}^{-1}\)</span> and <span class="math notranslate nohighlight">\(\mathcal{F}\)</span> denote the DFT and the inverse DFT, respectively. From the definition, the relation between the cepstrum and the autocorrelation can be derived as follows:        <div class="math notranslate nohighlight">
+\[\begin{split}  \begin{aligned}
+     c(m) &amp;= \mathcal{F}^{-1} \left\{
+              \frac{1}{2} \log|X(\omega)|^2 \right\} \\
+          &amp;= \mathcal{F}^{-1} \left\{
+              \frac{1}{2} \log \mathcal{F} \{r(m)\} \right\},
+  \end{aligned}
+\end{split}\]</div>
  where the Wiener–Khinchin theorem is used. Thus   <div class="math notranslate nohighlight">
 \[   r(m) = \mathcal{F}^{-1} \{ \exp (2\mathcal{F} \{c(m)\}) \}.
 \]</div>
